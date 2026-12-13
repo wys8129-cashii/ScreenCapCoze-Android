@@ -35,7 +35,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Coze API 配置"
+                android:text="foubow 上传配置"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"
@@ -59,11 +59,11 @@
             android:padding="24dp"
             android:layout_marginBottom="24dp">
 
-            <!-- 用户名称 -->
+            <!-- 备注名（选填） -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="用户名称（邮箱）"
+                android:text="备注名（选填）"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"
@@ -85,15 +85,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:hint="your@email.com"
+                    android:hint="your@email.com（仅本地备注）"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Access Token -->
+            <!-- API Key -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Access Token (PAT)"
+                android:text="foubow API Key"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"
@@ -116,7 +116,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
-                    android:hint="粘贴你的 PAT"
+                    android:hint="粘贴 fob_ 开头的 API Key"
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -158,7 +158,7 @@
                 android:textSize="12sp"
                 android:textColor="@color/text_secondary"
                 android:lineSpacingMultiplier="1.6"
-                android:text="1. 用户名称：填写 Coze 账号邮箱\n2. Access Token：登录 coze.cn → 右上角头像 → 个人设置 → 生成 PAT\n3. Workflow ID 和 App ID 已内置，无需手动填写" />
+                android:text="1. 在 foubow 网页登录后，进入「设置」获取 fob_ 开头的 API Key\n2. 粘贴到上方输入框并保存即可\n3. 备注名仅用于本地标记，账号由 API Key 自动识别，可不填\n4. 截图上传与备注保存均已切换至 foubow 服务，不再依赖 Coze" />
         </LinearLayout>
 
     </LinearLayout>

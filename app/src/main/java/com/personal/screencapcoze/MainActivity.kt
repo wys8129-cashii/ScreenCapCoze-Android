@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
 
             if (success) {
                 tvStatus.text = getString(R.string.status_done)
-                tvResult.text = "截图已成功上传到 Coze!"
+                tvResult.text = "截图已成功上传到 foubow!"
             } else {
                 tvStatus.text = getString(R.string.status_error)
                 tvResult.text = "错误: $errorMsg"
@@ -215,7 +215,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 } else {
-                    // 从弹窗设置页 / 通知进入，或尚未配置 Token：正常显示主界面并检查更新
+                    // 从弹窗设置页 / 通知进入，或尚未配置 API Key：正常显示主界面并检查更新
                     checkForUpdate(manual = false)
                 }
             }
@@ -228,12 +228,12 @@ class MainActivity : AppCompatActivity() {
      * 系统会弹出一个确认对话框，用户确认后回调 onActivityResult
      */
     private fun requestMediaProjection() {
-        // 检查是否已配置 Coze 参数
+        // 检查是否已配置 foubow API Key
         val prefs = getSharedPreferences("coze_config", Context.MODE_PRIVATE)
         val token = prefs.getString("coze_access_token", "")
 
         if (token.isNullOrEmpty()) {
-            tvStatus.text = "请先配置 Coze Access Token"
+            tvStatus.text = "请先配置 foubow API Key（fob_ 开头）"
             tvResult.text = "点击「打开设置」按钮进行配置"
             startActivity(Intent(this, SettingsActivity::class.java))
             return

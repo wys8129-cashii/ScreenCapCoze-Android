@@ -156,19 +156,18 @@ class ScreenshotObserver(
             NoteActivity.start(context, previewUri?.toString())
 
             val prefs = context.getSharedPreferences("coze_config", Context.MODE_PRIVATE)
-            val token = prefs.getString("coze_access_token", "") ?: ""
-            val user = prefs.getString("coze_user", "") ?: ""
-            if (token.isEmpty()) {
-                Log.w(TAG, "No Coze Access Token configured, skip upload")
+            val apiKey = prefs.getString("coze_access_token", "") ?: ""
+            if (apiKey.isEmpty()) {
+                Log.w(TAG, "No foubow API Key configured, skip upload")
                 return
             }
 
-            val uploader = CozeUploader(token, user)
+            val uploader = FoubowUploader(apiKey)
             val result = uploader.uploadImage(jpegBytes)
 
             if (result.isSuccess) {
                 Log.d(TAG, "Screenshot uploaded successfully")
-                NoteCoordinator.onUploadSuccess(context, result.title ?: "")
+                NoteCoordinator.onUploadSuccess(context, result.materialId ?: "")
             } else {
                 Log.e(TAG, "Upload failed: ${result.errorMessage}")
                 NoteCoordinator.onUploadFailed(context)

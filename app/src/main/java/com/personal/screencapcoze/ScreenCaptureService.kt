@@ -204,24 +204,23 @@ class ScreenCaptureService : Service() {
         // 更新通知：上传中
         updateNotification(getString(R.string.notification_uploading))
 
-        // Step 6: 上传到 Coze Workflow API
-        Log.d(TAG, "Uploading to Coze Workflow API...")
+        // Step 6: 上传到 Foubow veFaaS 开放接口
+        Log.d(TAG, "Uploading to Foubow veFaaS API...")
         val prefs = getSharedPreferences("coze_config", Context.MODE_PRIVATE)
-        val accessToken = prefs.getString("coze_access_token", "")!!
-        val user = prefs.getString("coze_user", "")!!
+        val apiKey = prefs.getString("coze_access_token", "")!!
 
-        if (accessToken.isEmpty()) {
-            notifyError("请先在设置中配置 Coze Access Token")
+        if (apiKey.isEmpty()) {
+            notifyError("请先在设置中配置 foubow API Key（fob_ 开头）")
             return
         }
 
-        val uploader = CozeUploader(accessToken, user)
+        val uploader = FoubowUploader(apiKey)
         val result = uploader.uploadImage(jpegBytes)
 
         if (result.isSuccess) {
             Log.d(TAG, "Upload successful! Response: ${result.responseText?.take(500)}")
-            // 第一个工作流完成：通知协调器（若用户已填备注则自动触发第二个工作流）
-            NoteCoordinator.onUploadSuccess(this, result.title ?: "")
+            // 上传成功：通知协调器（若用户已填备注则自动按素材 id 写入）
+            NoteCoordinator.onUploadSuccess(this, result.materialId ?: "")
             broadcastResult(true, null)
         } else {
             Log.e(TAG, "Upload failed: ${result.errorMessage}")

@@ -72,7 +72,7 @@ class PopupActivity : AppCompatActivity() {
             val token = prefs.getString("coze_access_token", "") ?: ""
             if (token.isEmpty()) {
                 setStatus(getString(R.string.popup_status_token), R.color.status_error)
-                // 直接带用户去填 Token
+                // 直接带用户去填 API Key
                 startActivity(Intent(this, SettingsActivity::class.java))
                 return@setOnClickListener
             }

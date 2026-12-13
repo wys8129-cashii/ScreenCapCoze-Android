@@ -69,11 +69,10 @@ class ShareComposeActivity : AppCompatActivity() {
 
     private fun startAutoUpload(uri: Uri) {
         val prefs = getSharedPreferences("coze_config", MODE_PRIVATE)
-        val token = prefs.getString("coze_access_token", "")
-        val user = prefs.getString("coze_user", "") ?: ""
+        val apiKey = prefs.getString("coze_access_token", "")
 
-        if (token.isNullOrEmpty()) {
-            Toast.makeText(this, "请先在「截图上传」App 中配置 Coze Access Token", Toast.LENGTH_LONG).show()
+        if (apiKey.isNullOrEmpty()) {
+            Toast.makeText(this, "请先在「截图上传」App 中配置 foubow API Key（fob_ 开头）", Toast.LENGTH_LONG).show()
             NoteCoordinator.onUploadFailed(applicationContext)
             finish()
             return
@@ -128,12 +127,12 @@ class ShareComposeActivity : AppCompatActivity() {
                     NoteActivity.start(this@ShareComposeActivity, previewUri?.toString())
                 }
 
-                val result = CozeUploader(token, user).uploadImage(jpegBytes)
+                val result = FoubowUploader(apiKey).uploadImage(jpegBytes)
 
                 withContext(Dispatchers.Main) {
                     if (result.isSuccess) {
-                        // 第一个工作流完成：通知协调器（用户已填备注则自动触发第二个工作流）
-                        NoteCoordinator.onUploadSuccess(appCtx, result.title ?: "")
+                        // 上传成功：通知协调器（用户已填备注则自动按素材 id 写入）
+                        NoteCoordinator.onUploadSuccess(appCtx, result.materialId ?: "")
                     } else {
                         NoteCoordinator.onUploadFailed(appCtx)
                         Toast.makeText(appCtx, "上传失败: ${result.errorMessage}", Toast.LENGTH_LONG).show()

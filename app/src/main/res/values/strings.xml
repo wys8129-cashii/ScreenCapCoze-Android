@@ -2,10 +2,10 @@
     <string name="app_name">截图上传</string>
     <string name="tile_label">截图上传</string>
     <string name="settings_title">设置</string>
-    <string name="coze_access_token_hint">Access Token (PAT)</string>
-    <string name="coze_user_hint">用户名称（邮箱）</string>
+    <string name="coze_access_token_hint">foubow API Key (fob_)</string>
+    <string name="coze_user_hint">备注名（选填）</string>
     <string name="pref_coze_access_token">coze_access_token</string>
-    <string name="pref_category_coze">Coze API 配置</string>
+    <string name="pref_category_coze">foubow 上传配置</string>
     <string name="btn_save">保存</string>
     <string name="btn_authorize">授权截图权限</string>
     <string name="btn_open_settings">打开设置</string>
@@ -21,7 +21,7 @@
     <string name="notification_uploading">正在上传到 foubow…</string>
     <string name="notification_done">截图已上传到 foubow</string>
     <string name="notification_error">上传失败</string>
-    <string name="default_coze_api_url">https://api.coze.cn</string>
+    <string name="default_coze_api_url">https://sm42ps27mabdnv01fac5a.apigateway-cn-shanghai.volceapi.com</string>
 
     <!-- 截图备注（首页/分享页已弃用，备注改为上传后填写） -->
     <string name="notes_label">截图备注（可选）</string>
@@ -43,7 +43,7 @@
     <string name="btn_cancel">取消</string>
 
     <!-- 使用指南内嵌按钮 -->
-    <string name="guide_step1">1. 配置邮箱和 Token</string>
+    <string name="guide_step1">1. 配置 foubow API Key</string>
     <string name="guide_step2">2. 获取系统截图授权</string>
     <string name="guide_step3">3. 将按钮加入控制中心</string>
     <string name="guide_step4">4. 下拉控制中心 → 点击「截图上传」即可</string>
@@ -58,7 +58,7 @@
     <!-- 控制中心弹窗 -->
     <string name="btn_popup_capture">📸 截图上传</string>
     <string name="popup_settings">完整设置 ›</string>
-    <string name="popup_status_token">请先在设置中配置 Access Token</string>
+    <string name="popup_status_token">请先在设置中配置 foubow API Key</string>
     <string name="popup_status_preparing">准备截图…</string>
     <string name="popup_status_capturing">截图中…</string>
     <string name="popup_status_denied">截图权限被拒绝</string>
