@@ -14,7 +14,7 @@
 set -euo pipefail
 
 OWNER="wys8129-cashii"
-REPO="ScreenCapCoze"
+REPO="ScreenCapCoze-Android"
 DIST="dist"
 
 NOTES="${1:-更新}"
